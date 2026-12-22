@@ -237,3 +237,9 @@ test('120 players in 30 teams retain isolated progress and location-filtered, op
     assert.ok(counters.get('API_LIMITER:aiescape:192.0.2.120')<3600);
   }finally{DB.sqlite.close();}
 });
+
+test('the iPhone home screen icon is served as a real PNG',async()=>{
+  const response=await worker.fetch(new Request('https://aiescape.myapps.fans/apple-touch-icon.png'),{});
+  assert.equal(response.headers.get('content-type'),'image/png');
+  assert.deepEqual([...new Uint8Array(await response.arrayBuffer()).slice(0,4)],[0x89,0x50,0x4e,0x47]);
+});
