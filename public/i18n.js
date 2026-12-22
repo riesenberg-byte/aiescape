@@ -1,4 +1,4 @@
-import { EVENT, LOCATIONS, OFFICE_LOCATIONS } from './event-config.js?v=0.3.0';
+import { EVENT, LOCATIONS, OFFICE_LOCATIONS } from './event-config.js?v=0.3.1';
 // UI strings use stable keys. User-provided team names are never translated.
 export const messages = {
   eventEyebrow: ['DIE TEAM-CHALLENGE', 'THE TEAM CHALLENGE'],

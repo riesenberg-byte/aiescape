@@ -157,7 +157,7 @@ export default {
       const asset = assets[pathname === '/' ? '/index.html' : pathname];
       if (!asset) return json({ error: locale === 'en' ? errorsEnglish['Nicht gefunden.'] : 'Nicht gefunden.' }, 404);
       const content = pathname === '/manifest.webmanifest' && new URL(request.url).searchParams.get('lang') === 'en'
-        ? JSON.stringify({ ...JSON.parse(asset.body), name: 'AI Escape — MILO’s Prompt Lab', lang: 'en', start_url: '/pwa-start-en.html' }) : asset.body;
+        ? JSON.stringify({ ...JSON.parse(asset.body), name: 'AI Escape — MILO’s Prompt Lab', lang: 'en', start_url: '/pwa-start-en.html' }) : asset.encoding === 'base64' ? Uint8Array.from(atob(asset.body), char => char.charCodeAt(0)) : asset.body;
       return new Response(request.method === 'HEAD' ? null : content, { headers: { ...SECURITY, 'Content-Type': asset.type,
         'Cache-Control': pathname === '/' || pathname === '/sw.js' || pathname.startsWith('/pwa-start') ? 'no-cache' : 'public, max-age=300' } });
     } catch (error) {
